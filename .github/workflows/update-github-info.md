@@ -1,7 +1,9 @@
 ---
 name: update-github-info
 description: Daily workflow to fetch latest GitHub blog posts and updates, then update site content
-engine: copilot
+engine:
+  id: copilot
+  copilot-sdk: true
 on:
   schedule: daily
   workflow_dispatch: {}
@@ -10,11 +12,14 @@ permissions:
   pull-requests: read
   issues: read
 tools:
+  edit: {}
+  web-fetch: {}
   github:
     toolsets: [default]
 network:
   allowed:
     - github
+    - github.blog
 safe-outputs:
   create-pull-request:
     max: 1
